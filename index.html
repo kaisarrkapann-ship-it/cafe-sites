@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLDEN CAFE | KAZ_NFC</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:#080808;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  padding:24px 16px;
+}
+
+.container{
+  max-width:430px;
+  margin:auto;
+  text-align:center;
+}
+
+.logo{
+  color:#d6ad60;
+  font-size:12px;
+  letter-spacing:4px;
+  margin:10px 0 28px;
+}
+
+h1{
+  font-size:32px;
+  letter-spacing:3px;
+  color:#d6ad60;
+  margin-bottom:12px;
+}
+
+.subtitle{
+  color:#aaa;
+  font-size:14px;
+  margin-bottom:24px;
+}
+
+.photo{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:16px;
+  margin-bottom:25px;
+}
+
+.lang{margin-bottom:22px}
+
+.lang button{
+  background:transparent;
+  color:#d6ad60;
+  border:1px solid #d6ad60;
+  padding:8px 16px;
+  border-radius:20px;
+  margin:0 4px;
+}
+
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.actions a,
+.wifi-button{
+  display:block;
+  width:100%;
+  text-decoration:none;
+  background:#d6ad60;
+  color:#080808;
+  padding:16px;
+  border-radius:10px;
+  font-weight:bold;
+  border:none;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.actions a:hover,
+.wifi-button:hover{
+  background:#f0d397;
+}
+
+#wifiInfo{
+  display:none;
+  background:#171717;
+  border:1px solid #d6ad60;
+  border-radius:10px;
+  padding:16px;
+  margin-top:13px;
+  line-height:2;
+  color:#fff;
+}
+
+#wifiInfo strong{color:#d6ad60}
+
+footer{
+  margin-top:35px;
+  color:#777;
+  font-size:11px;
+  letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="logo">KAZ_NFC PRESENTS</div>
+
+  <h1 id="cafeName">GOLDEN CAFE</h1>
+
+  <p class="subtitle" id="welcome">
+    Қош келдіңіз! Бізге келгеніңізге қуаныштымыз.
+  </p>
+
+  <img class="photo"
+  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+  alt="Cafe">
+
+  <div class="lang">
+    <button onclick="setLang('kk')">ҚАЗ</button>
+    <button onclick="setLang('ru')">РУС</button>
+  </div>
+
+  <div class="actions">
+
+    <a id="instagram" href="#" target="_blank">Instagram</a>
+
+    <a id="tiktok" href="#" target="_blank">TikTok</a>
+
+    <a id="maps" href="#" target="_blank">2GIS</a>
+
+    <a id="review" href="#" target="_blank">Пікір қалдыру</a>
+
+    <a id="menu" href="#" target="_blank">Мәзір</a>
+
+    <button class="wifi-button" onclick="toggleWifi()" id="wifiButton">
+      Wi-Fi
+    </button>
+
+  </div>
+
+  <div id="wifiInfo">
+    <p>Wi-Fi: <strong id="wifiName">GOLDEN_CAFE</strong></p>
+    <p>Құпиясөз: <strong id="wifiPassword">12345678</strong></p>
+  </div>
+
+  <footer>POWERED BY KAZ_NFC</footer>
+
+</div>
+
+<script>
+const settings = {
+  name: "GOLDEN CAFE",
+
+  instagram: "#",
+  tiktok: "#",
+  maps: "#",
+  review: "#",
+  menu: "#",
+
+  wifiName: "GOLDEN_CAFE",
+  wifiPassword: "12345678"
+};
+
+document.getElementById("cafeName").textContent = settings.name;
+
+document.getElementById("instagram").href = settings.instagram;
+document.getElementById("tiktok").href = settings.tiktok;
+document.getElementById("maps").href = settings.maps;
+document.getElementById("review").href = settings.review;
+document.getElementById("menu").href = settings.menu;
+
+document.getElementById("wifiName").textContent = settings.wifiName;
+document.getElementById("wifiPassword").textContent = settings.wifiPassword;
+
+function toggleWifi(){
+  const info = document.getElementById("wifiInfo");
+
+  if(info.style.display === "block"){
+    info.style.display = "none";
+  } else {
+    info.style.display = "block";
+  }
+}
+
+function setLang(lang){
+  const kk = lang === "kk";
+
+  document.getElementById("welcome").textContent =
+    kk ? "Қош келдіңіз! Бізге келгеніңізге қуаныштымыз." :
+         "Добро пожаловать! Рады видеть вас.";
+
+  document.getElementById("review").textContent =
+    kk ? "Пікір қалдыру" : "Оставить отзыв";
+
+  document.getElementById("menu").textContent =
+    kk ? "Мәзір" : "Меню";
+
+  document.getElementById("wifiButton").textContent =
+    kk ? "Wi-Fi" : "Подключиться к Wi-Fi";
+}
+</script>
+
+</body>
+</html>
